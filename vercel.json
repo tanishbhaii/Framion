@@ -1,12 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "version": 2,
-  "routes": [
-    { "handle": "filesystem" },
-    {
-      "src": "/(.*)",
-      "dest": "/api/index?__fxp=/$1",
-      "headers": { "x-fx-path": "/$1" }
-    }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index?__fxp=/$1" }
   ]
 }
