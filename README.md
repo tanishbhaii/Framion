@@ -88,14 +88,22 @@ Is folder me Vercel setup ready hai:
 
 ```
 api/index.js     -> Vercel function (handler export)
-vercel.json      -> static files pehle (public/), baaki sab function par
+vercel.json      -> rewrites: saare paths function par (?__fxp=<original path>)
 lib/handler.js   -> poora site logic (dono mode me same)
 server.js        -> local / VPS / Render ke liye standalone runner
 public/          -> logo + favicon (Vercel CDN inse seedha serve karta hai)
 ```
 
+Zaroori: `vercel.json` me **modern `rewrites`** hi rakhna — purana legacy `routes` + `version: 2`
+format Vercel me `api/` functions ko build hi nahi karta (sab 404 deta hai).
+
 Debug endpoint (deploy ke baad): **`/__debug`** — batata hai server se content server tak
-connection ban raha hai ya nahi (status, latency, blocked ya nahi).
+connection ban raha hai ya nahi (status, latency, blocked ya nahi). Example:
+
+```json
+{ "ok": true, "probe": { "status": 200, "ms": 62, "server": "cloudflare" },
+  "runtime": "vercel", "timeoutMs": 9000 }
+```
 
 Steps:
 1. GitHub par push karo → Vercel me **Import Project**
